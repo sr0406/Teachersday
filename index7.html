@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teacher’s Day</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #e94057, #f27121);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    header {
+      text-align: center;
+      padding: 15px;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .college-logo {
+      display: block;
+      margin: 0 auto 10px auto;
+      width: 120px;
+      border-radius: 0; /* removed white background */
+      box-shadow: none; /* removed shadow */
+      background: none;
+      padding: 0;
+    }
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-size: 1.4rem;
+      max-width: 700px;
+      line-height: 1.8;
+      color: #333;
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      border: 3px solid #ff4081;
+      z-index: 500;
+      animation: fadeIn 3s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--firework-color, #fff);
+      border-radius: 50%;
+      animation: explode 1.5s ease-out forwards;
+      box-shadow: 0 0 10px var(--firework-color);
+    }
+    @keyframes explode {
+      from { transform: translate(0,0) scale(1); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(0.3); opacity: 0; }
+    }
+    .parachute {
+      position: absolute;
+      font-size: 1.2rem;
+      font-weight: bold;
+      opacity: 0;
+      animation: fall 4s ease-in forwards;
+      z-index: 600;
+      text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    }
+    @keyframes fall {
+      0% { transform: translateY(-150px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { transform: translateY(50px); opacity: 1; }
+      100% { transform: translateY(150px); opacity: 0; }
+    }
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+    /* Floating balloons for liveliness */
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 60px;
+      animation: floatUp 12s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-120vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="college-logo" src="https://rajagiriviswajyothi.org/wp-content/uploads/2025/02/llllooooogggggooooooo-1-2.png" alt="Rajagiri College Logo">
+    🎉 Happy Teacher’s Day 🎉
+  </header>
+
+  <div class="message">
+    To all the beloved teachers who worked, thrived, stayed up late, loved us, 
+    supported us, and made sure we got the maximum exposure unconditionally..<br><br>
+    🌸 Happy Teachers’ Day from NSS! 🌸
+  </div>
+
+  <footer>
+    Organised with love by <strong>Rajagiri Viswajyothi College – NSS Unit</strong>
+  </footer>
+
+  <script>
+    const teachers = [
+      "Anju Antony","Binitha PS","Sreekala M M","Dhanya S","Ambili K R",
+      "Dr. Arun V V","Anila Roshan Joy","Neenu Varghese","Fr. Dipin Sebastian",
+      "Poornima Mohish","Rengini D","Ganga P S","Susmin Reju","Sreedevi K S",
+      "Seena M Peter","Sreejith S","Sreelakshmi K V"
+    ];
+
+    const colors = ["#ff4081", "#4CAF50", "#2196F3", "#FFC107", "#9C27B0", "#00BCD4"];
+    let index = 0;
+
+    function launchParachute(name) {
+      const x = Math.random() * (window.innerWidth - 150) + 50;
+      const y = Math.random() * (window.innerHeight / 2) + 50;
+      const currentColor = colors[Math.floor(Math.random() * colors.length)];
+
+      // Fireworks
+      for (let i = 0; i < 25; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = x + "px";
+        fw.style.top = y + "px";
+        fw.style.setProperty("--firework-color", currentColor);
+        const angle = Math.random() * 2 * Math.PI;
+        const dist = 100 + Math.random() * 60;
+        fw.style.setProperty("--x", Math.cos(angle) * dist + "px");
+        fw.style.setProperty("--y", Math.sin(angle) * dist + "px");
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1500);
+      }
+
+      // Teacher name parachute
+      const parachute = document.createElement("div");
+      parachute.className = "parachute";
+      parachute.style.color = currentColor;
+      parachute.style.left = x + "px";
+      parachute.style.top = y + "px";
+      parachute.textContent = "✨ " + name;
+      document.body.appendChild(parachute);
+
+      setTimeout(() => parachute.remove(), 4000);
+    }
+
+    function startShow() {
+      if (index < teachers.length) {
+        launchParachute(teachers[index]);
+        index++;
+        setTimeout(startShow, 2500);
+      }
+    }
+
+    // Balloons for background animation
+    function releaseBalloons() {
+      for (let i = 0; i < 6; i++) {
+        const balloon = document.createElement("img");
+        balloon.src = "https://cdn-icons-png.flaticon.com/512/616/616490.png";
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * window.innerWidth + "px";
+        balloon.style.animationDuration = (8 + Math.random() * 6) + "s";
+        balloon.style.width = (40 + Math.random() * 40) + "px";
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 12000);
+      }
+    }
+
+    window.onload = () => {
+      startShow();
+      setInterval(releaseBalloons, 4000);
+    };
+  </script>
+</body>
+</html>
